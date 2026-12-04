@@ -101,4 +101,14 @@ int main(){
     bt.root = bt.createtree(postfix);
 
     cout<<"Expression Tree created Successfully";
+
+
+        cout << "\nInorder: ";
+    bt.inorder(bt.root);
+
+    cout << "\nPreorder: ";
+    bt.preorder(bt.root);
+
+    cout << "\nPostorder: ";
+    bt.postorder(bt.root);
 }
