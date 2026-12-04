@@ -51,6 +51,52 @@ class BST{
     cout<<temp->data<<" ";
     inorder(temp->right);
    }
+
+
+   bool search(node* temp , int val){
+    if(temp==NULL){
+        return false;
+    }
+
+    else if(temp->data == val){
+
+        return true;
+    }
+
+    else if(val < temp->data){
+        return search(temp->left,val);
+    }
+
+    else{
+        return search(temp->right,val);
+    }
+   }
+
+
+   int findMin(node* temp){
+    if(temp==NULL){
+         return NULL;
+    }
+
+    while(temp->left!=NULL){
+        temp=temp->left;
+    }
+
+    return temp->data;
+   }
+
+
+   int findMax(node* temp){
+    if(temp==NULL){
+         return NULL;
+    }
+
+    while(temp->right!=NULL){
+        temp=temp->right;
+    }
+
+    return temp->data;
+   }
 };
 
 
@@ -68,4 +114,17 @@ int main(){
 
     cout<<"inorder";
     b.inorder(b.root);
+
+
+    int value;
+    cout<<"Enter value to search"<<endl;
+    cin>>value;
+
+    if(b.search(b.root,value)){
+        cout<<"Value found";
+    }
+
+    else{
+        cout<<"Not Found";
+    }
 }
