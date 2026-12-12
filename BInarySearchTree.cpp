@@ -28,6 +28,9 @@ class BST{
     if(temp==NULL){
         return new node(val);
     }
+    if(val == temp->data){
+        return temp;
+    }
 
     if(val<temp->data){
         temp->left = insert(temp->left,val);
@@ -75,7 +78,7 @@ class BST{
 
    int findMin(node* temp){
     if(temp==NULL){
-         return NULL;
+         return -1;
     }
 
     while(temp->left!=NULL){
@@ -88,7 +91,7 @@ class BST{
 
    int findMax(node* temp){
     if(temp==NULL){
-         return NULL;
+         return -1;
     }
 
     while(temp->right!=NULL){
@@ -102,29 +105,70 @@ class BST{
 
 int main(){
     BST b;
-
-    b.root=b.insert(b.root,40);
-    b.root=b.insert(b.root,10);
-    b.root=b.insert(b.root,13);
-    b.root=b.insert(b.root,16);
-    b.root=b.insert(b.root,50);
-    b.root=b.insert(b.root,60);
-    b.root=b.insert(b.root,45);
-   
-
-    cout<<"inorder";
-    b.inorder(b.root);
+    char op;
+    do{
+        
+        cout<<"1. for insert"<<endl;
+        cout<<"2. for search"<<endl;
+        cout<<"3. find minimum"<<endl;
+        cout<<"4. find maximum"<<endl;
+        cout<<"5. for Inorder"<<endl;
+        cout<<"6. for Exit"<<endl;
 
 
-    int value;
-    cout<<"Enter value to search"<<endl;
-    cin>>value;
+        cout<<"Enter Your Choice "<<endl;
+        cin>>op;
 
-    if(b.search(b.root,value)){
-        cout<<"Value found";
+        if(op=='1'){
+            int value;
+            cout<<"Enter a Value you want to add"<<endl;
+            cin>>value;
+            b.root=b.insert(b.root,value);
+        }
+
+        else if(op == '2'){
+            int value;
+            cout<<"Enter A Value To Search"<<endl;
+            cin>>value;
+
+           if(b.search(b.root,value)){
+           cout<<"Value found"<<endl;
+           }
+
+           else{
+            cout<<"Value Not Found"<<endl;
+           }
+        }
+
+        else if(op == '3'){
+
+           
+        }
+
+        else if(op == '4'){
+             if(b.root==NULL){
+                cout<<"Tree is empty";
+            }
+            else{
+           cout<<"maximum Value"<< b.findMax(b.root);
+            }
+            
+        }
+
+        else if (op == '5'){
+            cout<<"inorder : ";
+            b.inorder(b.root);
+            cout<<endl;
+        }
+
+        else if(op=='6'){
+            break;
+            cout<<"Exit";
+        }
+        
     }
+    while(true);
+  
 
-    else{
-        cout<<"Not Found";
-    }
+    
 }
